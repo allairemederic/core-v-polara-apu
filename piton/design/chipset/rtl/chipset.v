@@ -902,27 +902,28 @@ end
         assign leds[7] = 1'b0;
     `endif // endif PITONSYS_IOCTRL
 `else   // PITON_BOARD
-    assign leds[0] = clk_locked;
-    assign leds[1] = ~piton_ready_n;
-    assign leds[2] = init_calib_complete;
-    assign leds[3] = chipset_rst_n_ff;
-    assign leds[4] = piton_prsnt_n;
-    assign leds[5] = test_start;
-    assign leds[6] = chip_rst_n;
-    `ifdef PITONSYS_IOCTRL
-        `ifdef PITONSYS_UART
-            `ifdef PITONSYS_UART_BOOT
-                assign leds[7] = uart_boot_en;
-            `else // ifndef PITONSYS_UART_BOOT
+    `ifdef PITON_BOARD // Gate with PITON_BOARD to avoid missing "chip_rst_n" signal when compiling chip 
+        assign leds[0] = clk_locked;
+        assign leds[1] = ~piton_ready_n;
+        assign leds[2] = init_calib_complete;
+        assign leds[3] = chipset_rst_n_ff;
+        assign leds[4] = piton_prsnt_n;
+        assign leds[5] = test_start;
+        assign leds[6] = chip_rst_n;
+        `ifdef PITONSYS_IOCTRL
+            `ifdef PITONSYS_UART
+                `ifdef PITONSYS_UART_BOOT
+                    assign leds[7] = uart_boot_en;
+                `else // ifndef PITONSYS_UART_BOOT
+                    assign leds[7] = 1'b0;
+                `endif // endif PITONSYS_UART_BOOT
+            `else // ifndef PITONSYS_UART
                 assign leds[7] = 1'b0;
-            `endif // endif PITONSYS_UART_BOOT
-        `else // ifndef PITONSYS_UART
+            `endif // endif PITONSYS_UART
+        `else // ifndef PITONSYS_IOCTRL
             assign leds[7] = 1'b0;
-        `endif // endif PITONSYS_UART
-    `else // ifndef PITONSYS_IOCTRL
-        assign leds[7] = 1'b0;
-    `endif // endif PITONSYS_IOCTRL
-
+        `endif // endif PITONSYS_IOCTRL
+    `endif
 `endif  // PITON_BOARD
 
 //////////////////////////
